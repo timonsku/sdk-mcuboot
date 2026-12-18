@@ -27,6 +27,18 @@ BOOT_LOG_MODULE_DECLARE(mcuboot);
 static const struct flash_area *_fa_p;
 static struct image_header _hdr = { 0 };
 
+#ifdef CONFIG_MCUBOOT_SERIAL
+/* Serial recovery lists the slots through the loader state, as with a single
+ * application slot.
+ */
+static struct boot_loader_state state;
+
+struct boot_loader_state *boot_get_loader_state(void)
+{
+    return &state;
+}
+#endif
+
 #if defined(MCUBOOT_VALIDATE_PRIMARY_SLOT) || defined(MCUBOOT_VALIDATE_PRIMARY_SLOT_ONCE)
 /**
  * Validate hash of a primary boot image.
